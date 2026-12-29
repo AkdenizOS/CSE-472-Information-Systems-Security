@@ -1,0 +1,29 @@
+<header class="lesson-head">
+<a href="https://github.com/AkdenizOS/CSE-472-Information-Systems-Security/blob/main/assignments/hw2/web-crawler/scrap_reddit.py">HW2 · scrap_reddit.py</a>
+<h1>Kimlik bilgileri nerede kullanılıyor?</h1>
+<p class="lead">README sekiz değişken listeliyor. PRAW istemcisine hangileri gidiyor?</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="yapilandirma-1" data-min="3">
+<h2>Çağrıyı izle</h2>
+<div class="box box--intuition">Bir anahtarın yapılandırma dosyasında görünmesi, uygulamanın onu kullandığını göstermez. Kimlik bilgilerini (credentials) incelemek için önce reddit nesnesinin oluşturulduğu satırı bulun.</div>
+</section>
+<section class="lsec" id="yapilandirma-2" data-min="3">
+<h2>Girdileri ayır</h2>
+<div class="box box--rule">load_dotenv() ortamı hazırlar. os.getenv ile okunan CLIENT_ID, CLIENT_SECRET ve USER_AGENT istemciye gider. DB_NAME ise SQLite dosyasını seçer.</div>
+<div class="box box--example">README listesinden istemciye geçen alanların oranı $3/8$. USER_AGENT uygulamayı tanıtır, CLIENT_SECRET gizli tutulur.</div>
+<div class="quiz" id="yapilandirma-q1"><p class="quiz__q">PRAW kurucusuna hangi alan geçer?</p>
+<button class="quiz__opt" data-correct>CLIENT_ID<span class="why">client_id parametresi ortamdan CLIENT_ID değerini alır.</span></button>
+<button class="quiz__opt">DB_NAME<span class="why">client_id parametresi ortamdan CLIENT_ID değerini alır.</span></button>
+</div>
+</section>
+<section class="lsec" id="yapilandirma-3" data-min="3">
+<h2>Paylaşmadan önce</h2>
+<p>Örnek dosyada yalnızca değişken adlarını ve yer tutucuları paylaşın. Gerçek değerleri yerel ortamda tutun.</p>
+<div class="box box--trap">.env dosyasını Git dışında tutmak, değeri ekrana yazan bir günlük kaydını gizlemez.</div>
+<div class="quiz" id="yapilandirma-q2"><p class="quiz__q">README’deki hangi alan bu istemci çağrısında okunmaz?</p>
+<button class="quiz__opt">USER_AGENT<span class="why">Kurucuya kullanıcı parolası verilmez.</span></button>
+<button class="quiz__opt" data-correct>PASSWORD<span class="why">Kurucuya kullanıcı parolası verilmez.</span></button>
+</div>
+</section>
+</article>

@@ -1,0 +1,43 @@
+<header class="lesson-head">
+<a href="https://github.com/AkdenizOS/CSE-472-Information-Systems-Security/blob/main/assignments/hw2/web-crawler/migrate.py">HW2 · migrate.py</a>
+<h1>Aynı gönderi iki kez kaydedilirse</h1>
+<p class="lead">Örnekte 50 satır ve 50 farklı kalıcı bağlantı var. Şema bu eşitliği garanti ediyor mu?</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="butunluk-1" data-min="3">
+<h2>Kimlikleri ayır</h2>
+<div class="box box--intuition">Birincil anahtar (primary key) yerel satırı tanımlar. RedditSubmission dış kimliği taşır ancak INSERT bu kimliği yazmaz. SQLite kendi id değerini üretir.</div>
+</section>
+<section class="lsec" id="butunluk-2" data-min="3">
+<h2>Tekrarı ölç</h2>
+<div class="box box--rule">Aynı bağlantıyı iki kez yazdığınızı düşünün. permalink sütununda benzersizlik kısıtı yok. İki satır farklı id alabilir.</div>
+<div class="box box--example">A, B, A dizisinde $3-2=1$ tekrar vardır. Boş olmayan bağlantılar için satır sayısından farklı bağlantı sayısını çıkarın.</div>
+<div id="butunluk-demo" style="color:var(--ink)"></div>
+<div class="quiz" id="butunluk-q1"><p class="quiz__q">Tablonun birincil anahtarı hangisi?</p>
+<button class="quiz__opt" data-correct>id<span class="why">Şema id alanını INTEGER PRIMARY KEY olarak tanımlar.</span></button>
+<button class="quiz__opt">permalink<span class="why">Şema id alanını INTEGER PRIMARY KEY olarak tanımlar.</span></button>
+</div>
+</section>
+<section class="lsec" id="butunluk-3" data-min="3">
+<h2>İşlem sınırını bul</h2>
+<p>Bir işlem (transaction) birlikte kalıcılaşan yazmaları kapsar. insert_submission her satır için ayrı bağlantı açar ve commit çağırır.</p>
+<div class="box box--trap">Üçüncü yazma başarısız olursa ilk iki başarılı commit korunur. Tüm listeyi tekrar işlemek aynı gönderileri ekleyebilir.</div>
+<div class="quiz" id="butunluk-q2"><p class="quiz__q">A, A, B, B bağlantılarında kaç farklı değer var?</p>
+<button class="quiz__opt">3<span class="why">A ve B birer kez sayılır.</span></button>
+<button class="quiz__opt" data-correct>2<span class="why">A ve B birer kez sayılır.</span></button>
+</div>
+</section>
+</article>
+<script>
+(() => {
+const seen = new Set();
+const frames = ["A", "B", "A"].map((link, i) => {
+  seen.add(link);
+  return {caption: "Eklenen bağlantı: " + link, text: (i+1) + " satır · " + seen.size + " farklı bağlantı · " + (i+1-seen.size) + " tekrar"};
+});
+Lab.stepper(document.getElementById("butunluk-demo"), {
+  frames,
+  render(frame, index, stage) { stage.textContent = frame.text; }
+});
+})();
+</script>

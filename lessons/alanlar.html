@@ -1,0 +1,29 @@
+<header class="lesson-head">
+<a href="https://github.com/AkdenizOS/CSE-472-Information-Systems-Security/blob/main/assignments/hw2/web-crawler/reddit_submission.py">HW2 · reddit_submission.py</a>
+<h1>Bir rapor için hangi alanlar gerekli?</h1>
+<p class="lead">En yüksek puanlı başlıkları yayınlarken yazar adını da göstermek gerekir mi?</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="alanlar-1" data-min="3">
+<h2>Amacı tanımla</h2>
+<div class="box box--intuition">Veri minimizasyonu (data minimization) için önce raporun yanıtlayacağı soruyu yazın. Başlık sıralaması ile yazar etkinliği farklı girdiler ister.</div>
+</section>
+<section class="lsec" id="alanlar-2" data-min="3">
+<h2>Alanları eşleştir</h2>
+<div class="box box--rule">RedditSubmission, author.name değerini author_username alanına koyar. Başlık title, gönderi gövdesi selftext, puan score alanına gider.</div>
+<div class="box box--example">Başlık ve puanı veren rapor $2$ sütun seçer. Yazar etkinliği içinse aynı yazara ait satırlar gruplanır.</div>
+<div class="quiz" id="alanlar-q1"><p class="quiz__q">Gönderi gövdesi hangi alanda?</p>
+<button class="quiz__opt" data-correct>selftext<span class="why">title yalnızca başlığı taşır, gövde selftext içindedir.</span></button>
+<button class="quiz__opt">title<span class="why">title yalnızca başlığı taşır, gövde selftext içindedir.</span></button>
+</div>
+</section>
+<section class="lsec" id="alanlar-3" data-min="3">
+<h2>Çıktıyı denetle</h2>
+<p>Sınıfın header() çıktısındaki ilk etiket ile __str__ içindeki ilk değeri karşılaştırın. Etiket author_flair_text, değer author_username.</p>
+<div class="box box--trap">Başlığa güvenen biri kullanıcı adını bir profil etiketi sanabilir. Paylaşım öncesi ilk satırdaki değerleri alanlarla eşleştirin.</div>
+<div class="quiz" id="alanlar-q2"><p class="quiz__q">Puan sıralaması için hangi çift yeterli?</p>
+<button class="quiz__opt">url ve subreddit<span class="why">Puan sıralamayı, başlık gösterilecek metni sağlar.</span></button>
+<button class="quiz__opt" data-correct>title ve score<span class="why">Puan sıralamayı, başlık gösterilecek metni sağlar.</span></button>
+</div>
+</section>
+</article>

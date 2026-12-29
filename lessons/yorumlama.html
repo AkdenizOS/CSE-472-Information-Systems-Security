@@ -1,0 +1,43 @@
+<header class="lesson-head">
+<a href="https://github.com/AkdenizOS/CSE-472-Information-Systems-Security/blob/main/assignments/hw2/web-crawler/analayze.py">HW2 · analayze.py</a>
+<h1>Duygu raporu neyi ölçüyor?</h1>
+<p class="lead">Ekranda Comments yazıyor. Sorgu gerçekten yorumları mı okuyor?</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="yorumlama-1" data-min="3">
+<h2>Kaynağı doğrula</h2>
+<div class="box box--intuition">perform_sentiment_analysis yalnızca RedditSubmissions tablosundan selftext seçer. num_comments yorum sayısını verir, yorumların metnini içermez.</div>
+</section>
+<section class="lsec" id="yorumlama-2" data-min="3">
+<h2>Eşiği uygula</h2>
+<div class="box box--rule">TextBlob duygu puanı (polarity) pozitifse positive, sıfırsa neutral, negatifse negative sayacı artar.</div>
+<div class="box box--example">README çıktısında $33+12+5=50$. Pozitif etiketlerin payı $33/50=0.66$. Payda gönderi gövdelerinin sayısıdır.</div>
+<div id="yorumlama-demo" style="color:var(--ink)"></div>
+<div class="quiz" id="yorumlama-q1"><p class="quiz__q">Duygu analizi sorgusu hangi sütunu okur?</p>
+<button class="quiz__opt">num_comments<span class="why">SELECT selftext gönderi gövdelerini döndürür.</span></button>
+<button class="quiz__opt" data-correct>selftext<span class="why">SELECT selftext gönderi gövdelerini döndürür.</span></button>
+</div>
+</section>
+<section class="lsec" id="yorumlama-3" data-min="3">
+<h2>Eksik metni ayır</h2>
+<p>Örnek veritabanında yedi gövde boş. Analiz sorgusu bunları filtrelemiyor. Boş girdileri ayrı saymak raporun yorumunu kolaylaştırır.</p>
+<div class="box box--trap">Sıfır puan, yazarın tarafsız görüş bildirdiğini kanıtlamaz. Metnin varlığını ve modelin verdiği etiketi ayrı raporlayın.</div>
+<div class="quiz" id="yorumlama-q2"><p class="quiz__q">Puan tam sıfırsa hangi sayaç artar?</p>
+<button class="quiz__opt" data-correct>neutral<span class="why">Eşitlik dalı neutral sayacını artırır.</span></button>
+<button class="quiz__opt">negative<span class="why">Eşitlik dalı neutral sayacını artırır.</span></button>
+</div>
+</section>
+</article>
+<script>
+(() => {
+const counts = [0, 0, 0];
+const frames = [0.4, 0, -0.2, 0.1].map(score => {
+  counts[score > 0 ? 0 : score === 0 ? 1 : 2]++;
+  return {caption: "Örnek puan: " + score, text: "Pozitif / Nötr / Negatif: " + counts.join(" / ")};
+});
+Lab.stepper(document.getElementById("yorumlama-demo"), {
+  frames,
+  render(frame, index, stage) { stage.textContent = frame.text; }
+});
+})();
+</script>

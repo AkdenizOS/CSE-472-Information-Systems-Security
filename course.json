@@ -1,0 +1,79 @@
+{
+  "version": 2,
+  "code": "CSE 472",
+  "slug": "cse-472",
+  "repo": "CSE-472-Information-Systems-Security",
+  "title": "Information Systems Security",
+  "program": "cse",
+  "year": 4,
+  "lead": "Reddit ödevi üzerinden erişim yetkilerini, veri bütünlüğünü ve raporların güvenilirliğini inceleyin.",
+  "start": {
+    "title": "İlk dersten başla",
+    "page": "?konu=yapilandirma"
+  },
+  "parts": [
+    {
+      "title": "Erişim ve veri seçimi",
+      "items": [
+        {
+          "kind": "lesson",
+          "slug": "yapilandirma",
+          "title": "Kimlik bilgileri nerede kullanılıyor?",
+          "file": "lessons/yapilandirma.html"
+        },
+        {
+          "kind": "lesson",
+          "slug": "yetki",
+          "title": "Salt okunur istemci neyi sınırlar?",
+          "file": "lessons/yetki.html"
+        },
+        {
+          "kind": "lesson",
+          "slug": "alanlar",
+          "title": "Bir rapor için hangi alanlar gerekli?",
+          "file": "lessons/alanlar.html"
+        }
+      ]
+    },
+    {
+      "title": "SQLite ve raporlama",
+      "items": [
+        {
+          "kind": "lesson",
+          "slug": "parametreler",
+          "title": "SQL komutu ve veri nasıl ayrılır?",
+          "file": "lessons/parametreler.html"
+        },
+        {
+          "kind": "lesson",
+          "slug": "butunluk",
+          "title": "Aynı gönderi iki kez kaydedilirse",
+          "file": "lessons/butunluk.html"
+        },
+        {
+          "kind": "lesson",
+          "slug": "yorumlama",
+          "title": "Duygu raporu neyi ölçüyor?",
+          "file": "lessons/yorumlama.html"
+        },
+        {
+          "kind": "questions",
+          "title": "HW2 alıştırmaları"
+        }
+      ]
+    }
+  ],
+  "questions": "exams/questions.json",
+  "assignments": [
+    {
+      "title": "HW2 · Reddit web crawler",
+      "file": "assignments/hw2/web-crawler/README.md"
+    }
+  ],
+  "resources": [
+    {
+      "title": "Ders bilgileri ve örnek sorgu",
+      "file": "course-info.md"
+    }
+  ]
+}

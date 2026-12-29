@@ -1,0 +1,29 @@
+<header class="lesson-head">
+<a href="https://github.com/AkdenizOS/CSE-472-Information-Systems-Security/blob/main/assignments/hw2/web-crawler/scrap_reddit.py">HW2 · scrap_reddit.py</a>
+<h1>Salt okunur istemci neyi sınırlar?</h1>
+<p class="lead">reddit.read_only açıkken reddit.db dosyasına nasıl satır eklenebilir?</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="yetki-1" data-min="3">
+<h2>İki ayrı hedef</h2>
+<div class="box box--intuition">Bir tarafta Reddit API’si, diğer tarafta yerel SQLite dosyası var. Salt okunur erişim (read-only access) hangi nesneye atanmış?</div>
+</section>
+<section class="lsec" id="yetki-2" data-min="3">
+<h2>Verinin yolunu çiz</h2>
+<div class="box box--rule">fetch_subreddit, hot listesini okur. save_submissions listeyi dolaşır ve her öğeyi insert_submission işlevine aktarır.</div>
+<div class="box box--example">İki öğe gelirse ve yazmalar başarılıysa $2$ INSERT çalışır. Reddit tarafında gönderi oluşturulmaz.</div>
+<div class="quiz" id="yetki-q1"><p class="quiz__q">read_only hangi nesnede ayarlanıyor?</p>
+<button class="quiz__opt">SQLite bağlantısı<span class="why">Atama reddit nesnesi üzerinde yapılıyor.</span></button>
+<button class="quiz__opt" data-correct>Reddit istemcisi<span class="why">Atama reddit nesnesi üzerinde yapılıyor.</span></button>
+</div>
+</section>
+<section class="lsec" id="yetki-3" data-min="3">
+<h2>Sınırı yorumla</h2>
+<p>SUBREDDIT_LIMIT üst sınırdır. Döngü sırasında hata yakalanırsa işlev o ana kadar biriken listeyi döndürür.</p>
+<div class="box box--trap">On kayıt istemek, on kaydın saklandığını kanıtlamaz. Gelen listeyi ve başarılı yazmaları ayrı sayın.</div>
+<div class="quiz" id="yetki-q2"><p class="quiz__q">hot için 20 sınırı verildiğinde 12 kayıt dönebilir mi?</p>
+<button class="quiz__opt" data-correct>Evet<span class="why">Sınır en fazla kaç öğe istendiğini belirtir.</span></button>
+<button class="quiz__opt">Hayır<span class="why">Sınır en fazla kaç öğe istendiğini belirtir.</span></button>
+</div>
+</section>
+</article>

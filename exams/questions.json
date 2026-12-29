@@ -1,0 +1,262 @@
+{
+  "version": 2,
+  "groups": [
+    {
+      "id": "alistirma",
+      "title": "HW2 alıştırmaları",
+      "exam": "practice",
+      "primary": true
+    }
+  ],
+  "topics": [
+    {
+      "id": "yapilandirma",
+      "title": "Kimlik bilgileri nerede kullanılıyor?",
+      "lesson": "yapilandirma"
+    },
+    {
+      "id": "yetki",
+      "title": "Salt okunur istemci neyi sınırlar?",
+      "lesson": "yetki"
+    },
+    {
+      "id": "alanlar",
+      "title": "Bir rapor için hangi alanlar gerekli?",
+      "lesson": "alanlar"
+    },
+    {
+      "id": "parametreler",
+      "title": "SQL komutu ve veri nasıl ayrılır?",
+      "lesson": "parametreler"
+    },
+    {
+      "id": "butunluk",
+      "title": "Aynı gönderi iki kez kaydedilirse",
+      "lesson": "butunluk"
+    },
+    {
+      "id": "yorumlama",
+      "title": "Duygu raporu neyi ölçüyor?",
+      "lesson": "yorumlama"
+    }
+  ],
+  "papers": [],
+  "questions": [
+    {
+      "id": "alistirma-1",
+      "type": "mcq",
+      "topics": [
+        "yapilandirma"
+      ],
+      "group": "alistirma",
+      "exam": "practice",
+      "ref": "Alıştırma · CSE 472 HW2",
+      "stem": "Bir hata raporunda CLIENT_SECRET nasıl gösterilmeli?",
+      "options": [
+        "Tam değeriyle",
+        "Yer tutucuyla",
+        "İlk satıra taşınarak"
+      ],
+      "answer": 1,
+      "why": "Yer tutucu ayarın adını gösterir ve değeri saklı tutar."
+    },
+    {
+      "id": "alistirma-2",
+      "type": "mcq",
+      "topics": [
+        "yapilandirma"
+      ],
+      "group": "alistirma",
+      "exam": "practice",
+      "ref": "Alıştırma · CSE 472 HW2",
+      "stem": "DB_NAME değişirse hangi hedef etkilenir?",
+      "options": [
+        "Reddit kullanıcı adı",
+        "İstemci kimliği",
+        "SQLite bağlantısı"
+      ],
+      "answer": 2,
+      "why": "sqlite3.connect dosya adını DB_NAME üzerinden alır."
+    },
+    {
+      "id": "alistirma-3",
+      "type": "mcq",
+      "topics": [
+        "yetki"
+      ],
+      "group": "alistirma",
+      "exam": "practice",
+      "ref": "Alıştırma · CSE 472 HW2",
+      "stem": "Döngüde dört başarılı eklemeden sonra hata yakalanırsa fetch_subreddit ne döndürür?",
+      "options": [
+        "Dört öğelik liste",
+        "Boş sözlük",
+        "Hata kodu"
+      ],
+      "answer": 0,
+      "why": "Liste try bloğundan önce oluşturulur ve except sonrasında döner."
+    },
+    {
+      "id": "alistirma-4",
+      "type": "mcq",
+      "topics": [
+        "yetki"
+      ],
+      "group": "alistirma",
+      "exam": "practice",
+      "ref": "Alıştırma · CSE 472 HW2",
+      "stem": "Yerel yazmayı hangi çağrı başlatır?",
+      "options": [
+        "reddit.subreddit",
+        "insert_submission",
+        "load_dotenv"
+      ],
+      "answer": 1,
+      "why": "INSERT komutu insert_submission içindedir."
+    },
+    {
+      "id": "alistirma-5",
+      "type": "mcq",
+      "topics": [
+        "alanlar"
+      ],
+      "group": "alistirma",
+      "exam": "practice",
+      "ref": "Alıştırma · CSE 472 HW2",
+      "stem": "Yazar bazında sayım için hangi alanla gruplama yapılır?",
+      "options": [
+        "created_utc",
+        "num_comments",
+        "author_username"
+      ],
+      "answer": 2,
+      "why": "Aynı kullanıcı adı altındaki satırlar birlikte sayılır."
+    },
+    {
+      "id": "alistirma-6",
+      "type": "mcq",
+      "topics": [
+        "alanlar"
+      ],
+      "group": "alistirma",
+      "exam": "practice",
+      "ref": "Alıştırma · CSE 472 HW2",
+      "stem": "CSV başlığının ilk sütununda hangi değer gerçekte yazılır?",
+      "options": [
+        "Yazarın kullanıcı adı",
+        "Gönderi puanı",
+        "Kalıcı bağlantı"
+      ],
+      "answer": 0,
+      "why": "__str__ listesinin ilk elemanı self.author_username değeridir."
+    },
+    {
+      "id": "alistirma-7",
+      "type": "mcq",
+      "topics": [
+        "parametreler"
+      ],
+      "group": "alistirma",
+      "exam": "practice",
+      "ref": "Alıştırma · CSE 472 HW2",
+      "stem": "Bağlama sırasındaki son değer hangisidir?",
+      "options": [
+        "submission.title",
+        "submission.url",
+        "submission.score"
+      ],
+      "answer": 1,
+      "why": "Sütun listesi de değer dizisi de url ile biter."
+    },
+    {
+      "id": "alistirma-8",
+      "type": "mcq",
+      "topics": [
+        "parametreler"
+      ],
+      "group": "alistirma",
+      "exam": "practice",
+      "ref": "Alıştırma · CSE 472 HW2",
+      "stem": "İki metin alanının ters yazıldığını hangi kontrol yakalar?",
+      "options": [
+        "Yalnızca satır saymak",
+        "Bağlantıyı kapatmak",
+        "Farklı örnek değerleri geri okumak"
+      ],
+      "answer": 2,
+      "why": "Ayırt edilebilir değerler yanlış sütunda görünür."
+    },
+    {
+      "id": "alistirma-9",
+      "type": "mcq",
+      "topics": [
+        "butunluk"
+      ],
+      "group": "alistirma",
+      "exam": "practice",
+      "ref": "Alıştırma · CSE 472 HW2",
+      "stem": "Aynı bağlantı iki kez eklenirse şema neye izin verir?",
+      "options": [
+        "İki farklı yerel id",
+        "Zorunlu birleştirme",
+        "Otomatik silme"
+      ],
+      "answer": 0,
+      "why": "permalink üzerinde UNIQUE koşulu yoktur."
+    },
+    {
+      "id": "alistirma-10",
+      "type": "mcq",
+      "topics": [
+        "butunluk"
+      ],
+      "group": "alistirma",
+      "exam": "practice",
+      "ref": "Alıştırma · CSE 472 HW2",
+      "stem": "İki başarılı commit sonrası üçüncü INSERT başarısız olursa kaç yazma kalır?",
+      "options": [
+        "0",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "why": "Her başarılı satır ayrı işlemde kalıcılaşmıştır."
+    },
+    {
+      "id": "alistirma-11",
+      "type": "mcq",
+      "topics": [
+        "yorumlama"
+      ],
+      "group": "alistirma",
+      "exam": "practice",
+      "ref": "Alıştırma · CSE 472 HW2",
+      "stem": "50 gövdenin 7 tanesi boşsa kaç dolu gövde vardır?",
+      "options": [
+        "50",
+        "57",
+        "43"
+      ],
+      "answer": 2,
+      "why": "Boş gövdeleri toplamdan çıkarırız."
+    },
+    {
+      "id": "alistirma-12",
+      "type": "mcq",
+      "topics": [
+        "yorumlama"
+      ],
+      "group": "alistirma",
+      "exam": "practice",
+      "ref": "Alıştırma · CSE 472 HW2",
+      "stem": "README örneğinde 5 negatif etiket 50 kaydın yüzde kaçıdır?",
+      "options": [
+        "10",
+        "5",
+        "20"
+      ],
+      "answer": 0,
+      "why": "5 bölü 50 onda birdir."
+    }
+  ]
+}

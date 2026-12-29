@@ -1,0 +1,29 @@
+<header class="lesson-head">
+<a href="https://github.com/AkdenizOS/CSE-472-Information-Systems-Security/blob/main/assignments/hw2/web-crawler/scrap_reddit.py">HW2 · scrap_reddit.py</a>
+<h1>SQL komutu ve veri nasıl ayrılır?</h1>
+<p class="lead">Bir gönderinin başlığında tek tırnak var. Başlığı SQL metnine eklemeden nasıl kaydedersiniz?</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="parametreler-1" data-min="3">
+<h2>Şablonu oku</h2>
+<div class="box box--intuition">INSERT sütun listesini VALUES ile yan yana getirin. Her soru işareti bir değer bekler. Parametre bağlama (parameter binding) sırasında sürücü değerleri ayrı alır.</div>
+</section>
+<section class="lsec" id="parametreler-2" data-min="3">
+<h2>Sırayı denetle</h2>
+<div class="box box--rule">İlk alan author_username, son alan url. Aradaki title değerinin yerini bulmak için sütunları soldan sağa sayın.</div>
+<div class="box box--example">$12$ yer tutucunun onuncusu title alanına karşılık gelir. Örneğin Ece’nin Notları tek bir değer olarak iletilir.</div>
+<div class="quiz" id="parametreler-q1"><p class="quiz__q">VALUES içinde hangi işaret değer bekler?</p>
+<button class="quiz__opt">*<span class="why">SQLite çağrısında her soru işaretine bir değer bağlanır.</span></button>
+<button class="quiz__opt" data-correct>?<span class="why">SQLite çağrısında her soru işaretine bir değer bağlanır.</span></button>
+</div>
+</section>
+<section class="lsec" id="parametreler-3" data-min="3">
+<h2>Sayı ve anlam</h2>
+<p>Bağlanan değer sayısını kontrol ettikten sonra her değerin hedef sütunla eşleştiğini de doğrulayın.</p>
+<div class="box box--trap">title ile selftext yer değiştirirse ikisi de metin olduğu için yazma başarılı olabilir. Kaydı geri okuyarak alanları karşılaştırın.</div>
+<div class="quiz" id="parametreler-q2"><p class="quiz__q">Ödevde INSERT kaç değer alır?</p>
+<button class="quiz__opt" data-correct>12<span class="why">Yerel id otomatik üretildiği için değer listesine girmez.</span></button>
+<button class="quiz__opt">13<span class="why">Yerel id otomatik üretildiği için değer listesine girmez.</span></button>
+</div>
+</section>
+</article>
